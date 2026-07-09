@@ -1,0 +1,147 @@
+.trail {
+  display: flex;
+  align-items: center;
+  gap: var(--rc-spacing-2);
+  min-width: 0;
+}
+
+.separator {
+  color: var(--rc-text-tertiary);
+  opacity: 0.4;
+}
+
+.item {
+  display: inline-flex;
+  align-items: center;
+  height: 24px;
+  border: none;
+  padding: 0;
+  background: transparent;
+  white-space: nowrap;
+  cursor: default;
+}
+
+.itemLink {
+  color: var(--rc-text-secondary);
+  cursor: pointer;
+}
+
+.itemLink:hover {
+  color: var(--rc-text-primary);
+}
+
+.itemCurrent {
+  color: var(--rc-text-primary);
+}
+
+.backButton {
+  flex-shrink: 0;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: var(--rc-height-sm);
+  height: var(--rc-height-sm);
+  border-radius: var(--rc-radius-sm);
+  color: var(--rc-icon-primary);
+  text-decoration: none;
+}
+
+.backLink:hover {
+  background: var(--rc-button-ghost-hover);
+}
+
+.selector {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--rc-spacing-2);
+  height: 24px;
+  border: none;
+  padding: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+.selector:hover .selectorLabel {
+  color: var(--rc-text-primary);
+}
+
+.selectorOpen .selectorIcon,
+.selectorIconOpen {
+  transform: rotate(180deg);
+}
+
+.selectorLink {
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.selectorLink:hover .selectorLabel {
+  color: var(--rc-text-primary);
+}
+
+.selectorCurrent .selectorLabel,
+.selectorLabelCurrent {
+  color: var(--rc-text-primary);
+}
+
+.selectorWrapper {
+  position: relative;
+  display: inline-flex;
+}
+
+.selectorMenu {
+  position: absolute;
+  top: calc(100% + var(--rc-spacing-1));
+  left: 0;
+  z-index: 50;
+  min-width: 220px;
+}
+
+.menuPrefix {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 16px;
+  height: 16px;
+  border-radius: 2px;
+  background: var(--rc-background-brand);
+  color: var(--rc-text-on-color);
+}
+
+.selector:focus-visible {
+  outline: 2px solid var(--rc-focus-default);
+  outline-offset: 2px;
+  border-radius: var(--rc-radius-sm);
+}
+
+.selectorPrefix {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  border-radius: var(--rc-radius-sm);
+  background: var(--rc-background-brand);
+  color: var(--rc-text-on-color);
+}
+
+.selectorLabel {
+  color: var(--rc-text-secondary);
+}
+
+.selectorIcon {
+  transition: transform 0.15s ease;
+}
+
+.bar {
+  display: flex;
+  align-items: center;
+  width: 100%;
+  min-height: 48px;
+  padding: var(--rc-spacing-2) var(--rc-spacing-6);
+  border-bottom: 1px solid var(--rc-border-subtle-01);
+  background: var(--rc-layer-01);
+}

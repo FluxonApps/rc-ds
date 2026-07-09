@@ -1,0 +1,70 @@
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  width: 100%;
+  max-width: 280px;
+}
+
+.label {
+  color: var(--rc-text-primary);
+}
+
+.textarea {
+  width: 100%;
+  min-height: 120px;
+  padding: var(--rc-spacing-3);
+  border: 1px solid var(--rc-border-subtle-02);
+  border-radius: var(--rc-radius-sm);
+  background: var(--rc-field-02);
+  color: var(--rc-text-primary);
+  outline: none;
+  resize: vertical;
+  transition: border-color 120ms ease, background-color 120ms ease;
+}
+
+.textarea::placeholder {
+  color: var(--rc-text-placeholder);
+}
+
+.textarea:focus:not(:disabled):not(.error),
+.focus:not(.error) {
+  padding: 11.5px;
+  border-width: 1.5px;
+  border-color: var(--rc-border-interactive);
+}
+
+.error {
+  padding: 11.5px;
+  border-width: 1.5px;
+  border-color: var(--rc-support-error);
+}
+
+.error:focus {
+  border-color: var(--rc-support-error);
+}
+
+.helper {
+  color: var(--rc-text-helper);
+}
+
+.helperError {
+  color: var(--rc-text-error);
+}
+
+.disabled .label,
+.disabled .helper {
+  color: var(--rc-text-disabled);
+}
+
+.textarea:disabled {
+  background: var(--rc-field-01);
+  border-color: var(--rc-border-disabled);
+  color: var(--rc-text-disabled);
+  cursor: not-allowed;
+  resize: none;
+}
+
+.textarea:disabled::placeholder {
+  color: var(--rc-text-disabled);
+}

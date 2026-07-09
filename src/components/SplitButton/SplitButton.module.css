@@ -1,0 +1,156 @@
+.wrapper {
+  position: relative;
+  display: inline-flex;
+}
+
+.root {
+  display: inline-flex;
+  align-items: stretch;
+  border-radius: var(--rc-radius-sm);
+  overflow: hidden;
+}
+
+.main,
+.caret {
+  border: none;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.main:disabled,
+.caret:disabled {
+  cursor: not-allowed;
+}
+
+.main {
+  flex: 0 1 auto;
+}
+
+.label {
+  display: block;
+  white-space: nowrap;
+}
+
+.caret {
+  width: 40px;
+  flex-shrink: 0;
+}
+
+.caret :global(svg) {
+  width: 16px;
+  height: 16px;
+}
+
+.divider {
+  width: 1px;
+  align-self: stretch;
+  flex-shrink: 0;
+}
+
+/* Sizes — match Figma Label/MD, Label/SM, and XSmall */
+.xs {
+  height: 24px;
+}
+
+.md {
+  height: var(--rc-height-md);
+}
+
+.sm {
+  height: var(--rc-height-sm);
+}
+
+.md .main {
+  padding: 0 var(--rc-spacing-4);
+}
+
+.md .caret {
+  padding: var(--rc-spacing-3);
+}
+
+.sm .main {
+  padding: 0 var(--rc-spacing-3);
+}
+
+.sm .caret {
+  padding: var(--rc-spacing-2);
+}
+
+.xs .main {
+  padding: 0 8px;
+}
+
+.xs .caret {
+  width: 24px;
+  padding: 4px;
+}
+
+.xs .caret :global(svg) {
+  width: 14px;
+  height: 14px;
+}
+
+/* Variants */
+.primary {
+  background: var(--rc-button-primary);
+  color: var(--rc-text-on-color);
+}
+
+.primary .divider {
+  background: color-mix(in srgb, var(--rc-text-on-color) 35%, transparent);
+}
+
+.primary:hover:not(.disabled),
+.primary.open:not(.disabled) {
+  background: var(--rc-button-primary-hover);
+}
+
+.primary:active:not(.disabled) {
+  background: var(--rc-button-primary-active);
+}
+
+.secondary {
+  background: var(--rc-button-secondary);
+  color: var(--rc-text-primary);
+}
+
+.secondary .divider {
+  background: color-mix(in srgb, var(--rc-text-primary) 14%, transparent);
+}
+
+.secondary:hover:not(.disabled),
+.secondary.open:not(.disabled) {
+  background: var(--rc-button-secondary-hover);
+}
+
+.secondary:hover:not(.disabled) .divider,
+.secondary.open:not(.disabled) .divider {
+  background: color-mix(in srgb, var(--rc-text-primary) 18%, transparent);
+}
+
+.disabled {
+  background: var(--rc-button-disabled);
+  color: var(--rc-button-disabled-text);
+}
+
+.disabled .divider {
+  background: color-mix(in srgb, var(--rc-button-disabled-text) 60%, transparent);
+}
+
+/* Dropdown menu — positioned under caret */
+.menu {
+  position: absolute;
+  top: calc(100% + var(--rc-spacing-1));
+  right: 0;
+  z-index: 50;
+}
+
+.main:focus-visible,
+.caret:focus-visible {
+  outline: 2px solid var(--rc-focus-default);
+  outline-offset: -2px;
+}
